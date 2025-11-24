@@ -1179,107 +1179,167 @@ textarea:focus {
 
 
 
-/* --- Tech Filter Bar (grid layout, full-width dropdown) --- */
-.projects-filter { 
-  /* grid puts summary left, toggle right, panel full-width below */
+/* --- Tech Filter Bar (grid layout, Sort under Filter) --- */
+.projects-filter {
   display: grid;
   grid-template-columns: 1fr auto;
   grid-template-areas:
     "summary toggle"
+    "sort    toggle"
     "panel   panel";
-  align-items: center;
+  align-items: start;
   column-gap: 1rem;
   row-gap: .5rem;
   margin: 1rem 0 1.25rem;
   position: relative;
 }
 
-.projects-filter .summary { 
+/* summary (Filter row) */
+.projects-filter .summary {
   grid-area: summary;
-  display: flex; flex-wrap: wrap; gap: .35rem; align-items: center;
-  font-size: .95rem; opacity: .9;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  align-items: center;
+  font-size: .95rem;
+  opacity: .9;
 }
 
-/* base chip (use your existing --border var, not --border-color) */
-.projects-filter .chip { 
-  padding: .25rem .5rem; 
-  border: 1px solid var(--border);      /* ← was --border-color */
-  border-radius: 999px; 
-  font-size: .85rem; 
+/* chips */
+.projects-filter .chip {
+  padding: .25rem .5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: .85rem;
   opacity: .85;
 }
 
-/* “section-title but smaller” toggle (no underline) */
-.projects-filter .filter-toggle { 
+/* Choose tech button */
+.projects-filter .filter-toggle {
   grid-area: toggle;
   justify-self: end;
-  display: inline-flex; align-items: center; gap: .5rem;
-  padding: 0; margin: 0;
-  background: transparent; border: 0; cursor: pointer; user-select: none;
-  font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
-  font-size: clamp(0.95rem, 1.8vw, 1.1rem); line-height: 1.2;
-  color: inherit; position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  line-height: 1.2;
+  color: inherit;
   white-space: nowrap;
 }
 .projects-filter .filter-toggle::after { display: none !important; }
 .projects-filter .filter-toggle .caret {
-  width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent;
-  border-top: 6px solid currentColor; transform-origin: 50% 45%;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid currentColor;
+  transform-origin: 50% 45%;
   transition: transform .18s ease;
 }
-.projects-filter.open .filter-toggle .caret { transform: rotate(180deg); }
+.projects-filter.open .filter-toggle .caret {
+  transform: rotate(180deg);
+}
+
+/* Sort control under Filter */
+.projects-filter .sort-control {
+  grid-area: sort;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .9rem;
+  opacity: .9;
+  margin-top: .2rem;
+  margin-left: 0.2rem;
+}
+
+.projects-filter .sort-control .sort-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.projects-filter .sort-select {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-weight: 500;
+  padding: .3rem .7rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.projects-filter .sort-select:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-light);
+}
 
 /* Dropdown panel lives in normal flow (pushes cards down) */
-.projects-filter .filter-panel { 
+.projects-filter .filter-panel {
   grid-area: panel;
   position: relative;
   width: 100%;
   margin-top: .25rem;
-
-  /* animated closed state */
   max-height: 0;
   overflow: hidden;
-  opacity: 0; 
+  opacity: 0;
   transform: translateY(-6px) scaleY(.98);
-  transform-origin: top; 
+  transform-origin: top;
   visibility: hidden;
-  padding: 0;                       
-  border: 0;                        
-  transition: 
+  padding: 0;
+  border: 0;
+  transition:
     max-height .25s ease,
     opacity .2s ease,
     transform .2s ease,
     padding .2s ease,
     border-width .2s ease,
     visibility 0s linear .25s;
-
-  /* base surfaces */
   background: var(--bg-secondary);
   box-shadow: 0 10px 28px rgba(0,0,0,.12);
   border-radius: 12px;
   z-index: 1;
 }
 .projects-filter.open .filter-panel {
-  max-height: 520px;                /* enough room for options */
+  max-height: 520px;
   padding: 10px 12px;
   border: 1px solid var(--border);
-  opacity: 1; 
+  opacity: 1;
   transform: translateY(0) scaleY(1);
-  visibility: visible; 
+  visibility: visible;
   transition-delay: 0s;
 }
 
-.projects-filter .options { 
-  max-height: 260px; overflow: auto; padding: 4px 0; margin: 0;
+/* Options inside panel */
+.projects-filter .options {
+  max-height: 260px;
+  overflow: auto;
+  padding: 4px 0;
+  margin: 0;
 }
-.projects-filter .opt { 
-  display: flex; align-items: center; gap: .6rem; 
-  padding: 8px 8px; border-radius: 8px; line-height: 1.2;
+.projects-filter .opt {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: 8px 8px;
+  border-radius: 8px;
+  line-height: 1.2;
 }
-.projects-filter .opt:hover { background: rgba(127,127,127,.08); }
-.projects-filter .opt input[type="checkbox"] { transform: translateY(1px); }
+.projects-filter .opt:hover {
+  background: rgba(127,127,127,.08);
+}
+.projects-filter .opt input[type="checkbox"] {
+  transform: translateY(1px);
+}
 
-/* --- Dark mode (your app = dark by default; light uses body.light) --- */
+/* Dark mode */
 body:not(.light) .projects-filter .filter-panel {
   background: var(--bg-secondary) !important;
   border-color: var(--border) !important;
@@ -1289,41 +1349,44 @@ body:not(.light) .projects-filter .filter-panel {
 body:not(.light) .projects-filter .opt:hover {
   background: rgba(255,255,255,.06);
 }
-/* Show pill borders for summary chips; chosen ones gold in dark */
+
+/* Filter chips appearance */
 .projects-filter .summary .chip {
   display: inline-block;
   border-width: 1px !important;
   border-style: solid !important;
-  border-color: var(--border) !important;  /* default */
+  border-color: var(--border) !important;
   border-radius: 999px !important;
   padding: .25rem .5rem !important;
 }
 body:not(.light) .projects-filter .summary .chip:not([data-empty]) {
-  border-color: var(--gold-primary) !important; /* gold */
+  border-color: var(--gold-primary) !important;
   opacity: 1 !important;
 }
 
-/* Gold checkmark for Tech Filter checkboxes */
-.projects-filter .opt input[type="checkbox"] { accent-color: var(--gold-primary); }
-
-/* Remove focus outlines for the Tech Filter controls */
-.projects-filter .opt input[type="checkbox"]:focus,
-.projects-filter .opt input[type="checkbox"]:-moz-focusring,
-.projects-filter .opt input[type="checkbox"]:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
+/* Checkbox color */
+.projects-filter .opt input[type="checkbox"] {
+  accent-color: var(--gold-primary);
 }
+
+/* Remove outlines */
+.projects-filter .opt input[type="checkbox"]:focus,
+.projects-filter .opt input[type="checkbox"]:focus-visible,
 .projects-filter .filter-toggle:focus,
 .projects-filter .filter-toggle:focus-visible {
   outline: none !important;
   box-shadow: none !important;
 }
-.projects-filter .filter-toggle::-moz-focus-inner { border: 0; }
-.projects-filter .filter-toggle { -webkit-tap-highlight-color: transparent; }
+.projects-filter .filter-toggle::-moz-focus-inner {
+  border: 0;
+}
+.projects-filter .filter-toggle {
+  -webkit-tap-highlight-color: transparent;
+}
 
-
-.projects-filter .opt input[type="checkbox"]:focus,
-.projects-filter .opt input[type="checkbox"]:focus-visible {
+.projects-filter .sort-select:focus,
+.projects-filter .sort-select:focus-visible {
   outline: none !important;
   box-shadow: none !important;
+  border-color: var(--border) !important;
 }

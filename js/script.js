@@ -28,6 +28,7 @@ const PERSON = {
             image: "https://i.postimg.cc/hvCR7gZY/logo.png",
             tech: ["Lua", "Node.js", "React"],
             links: { live: "https://eaglecheat.com", repo: "" },
+            date: "2021-10-14",
             featured: false
         },
         {
@@ -36,6 +37,7 @@ const PERSON = {
             image: "https://i.postimg.cc/qvTk4gtd/image.png",
             tech: ["Requirements Engineering", "Software Documentation", "System Modeling"],
             links: { live: "", repo: "" },
+            date: "2024-11-20",
             featured: false
         }
     ],
@@ -700,6 +702,10 @@ document.querySelector('.hero-content').style.cssText = `
             return techs.some(t => selected.has(String(t).trim()));
         });
 
+        
+        // Apply current sort order
+        sortProjects(PERSON.projects);
+
         if (typeof window.__renderProjectsOriginal === 'function') {
             window.__renderProjectsOriginal();
         } else if (typeof window.renderProjects === 'function') {
@@ -713,6 +719,22 @@ document.querySelector('.hero-content').style.cssText = `
                 window.lucide.createIcons(); 
             } catch (_) { } 
         }
+    }
+
+    let sortOrder = 'newest'; // 'newest' | 'oldest'
+
+    function parseDateSafe(d) {
+        if (!d) return 0;
+        const t = Date.parse(d);
+        return Number.isNaN(t) ? 0 : t;
+    }
+
+    function sortProjects(arr) {
+        return arr.sort((a, b) => {
+            const da = parseDateSafe(a.date);
+            const db = parseDateSafe(b.date);
+            return sortOrder === 'newest' ? (db - da) : (da - db);
+        });
     }
 
     function wrapRendererIfNeeded() {
@@ -769,6 +791,18 @@ document.querySelector('.hero-content').style.cssText = `
         const container = document.createElement('div');
         container.className = 'projects-filter';
 
+        // --- Sort control ---
+        const sortWrap = document.createElement('div');
+        sortWrap.className = 'sort-control';
+        sortWrap.innerHTML = `
+          <label class="sort-label" for="projectsSort">Sort:</label>
+          <select id="projectsSort" class="sort-select" aria-label="Sort projects by date">
+            <option value="newest">Newest → Oldest</option>
+            <option value="oldest">Oldest → Newest</option>
+          </select>
+        `;
+
+
         const summary = document.createElement('div');
         summary.className = 'summary';
         summary.innerHTML = `<strong>Filter:</strong> <span class="chip" data-empty>All</span>`;
@@ -816,9 +850,20 @@ document.querySelector('.hero-content').style.cssText = `
 
         panel.appendChild(options);
         container.appendChild(summary);
+        container.appendChild(sortWrap);
         container.appendChild(toggle);
         container.appendChild(panel);
         host.replaceChildren(container);
+
+        const sortSelect = container.querySelector('#projectsSort');
+        if (sortSelect) {
+            sortSelect.value = sortOrder;
+            sortSelect.addEventListener('change', () => {
+                sortOrder = sortSelect.value;
+                applyFilter();
+            });
+        }
+
 
         // Sync panel theme now and whenever theme changes
         syncPanelTheme(panel);
