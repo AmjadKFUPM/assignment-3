@@ -3,25 +3,29 @@
 ## Tools Used & Use Cases
 - **lovable.dev**: Built the initial project as a Vite + TypeScript + React app with TailwindCSS and component libraries.  
 - **ChatGPT**: 
-    - Helped translate the React/Tailwind implementation into a **HTML/CSS/JS** version, and refined styles, structure, and documentation.
-    - Filter system, scroll animations, and API data handling.
-    - CSS refinements for dark/light themes and transitions.
+    - Assisted in converting the project to **HTML/CSS/JS**, ensuring the same responsive and polished design.
+    - Helped implement advanced logic such as **project filtering, sorting**, and **theme persistence**.
+    - Supported **API integration** by fetching and handling data from a live quote API (`https://dummyjson.com/quotes/random`).
+    - Guided performance optimizations, like `lazy` image loading and efficient event-driven scripts.
+    - Suggested accessibility and readability improvements for the user interface and code structure.
 
 ## Benefits & Challenges
 **Benefits:**
 - Accelerated development and design process.
-- It did the best practices to transform from modern frameworks (Tailwind, React) to plain CSS/JS while adapting them.
-- Improved efficiency in creating dynamic features such as filters, animations, and API integrations.
+- Accelerated development of dynamic features while maintaining clean, framework-free code.
+- Simplified complex logic such as **multi-condition filtering**, **state management**, and **form handling**.
+- Improved understanding of API workflows and error handling through AI explanations.
+
 
 **Challenges:**
-- Framework-specific utilities (like Tailwind classes and React state handling) had to be carefully rewritten in **HTML/CSS/JS** equivalents.
-- Maintaining responsive design and consistent theming without framework helpers.  
+- Required manual adaptation of framework-dependent logic (React hooks, Tailwind classes) into plain JavaScript and CSS equivalents.
+- Maintaining consistent styling and theming without automated utilities.
+- Ensuring accessibility and performance compliance across light/dark modes and device types.
 
 ## Learning Outcomes
-- Improved understanding of CSS variables, gradients, and responsive design patterns.
-- Learned how to integrate AI-generated code responsibly into personal projects.
-- Learned how to plan, structure, and optimize front-end features without frameworks.  
-- Practiced **responsible integration of AI-generated code** into a real project.  
+- Strengthened understanding of **asynchronous JavaScript (fetch, async/await)** for API integration.
+- Learned how to design and implement **complex filtering and sorting logic** with efficient DOM updates.
+- Practiced optimizing website performance by minimizing CSS repetition and loading resources efficiently.
 
 ## Responsible Use of AI Suggestions
 - Reviewed and manually refactored all AI-suggested code to ensure clarity, maintainability, and accessibility.

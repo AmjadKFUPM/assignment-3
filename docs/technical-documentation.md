@@ -80,6 +80,7 @@ Stores all portfolio data such as about info, skills, project details, contact i
 - **Section Switch Buttons:** buttons that toggle between information sections smoothly.  
 - **Error Handling:** displays clear feedback when API or data loading fails.  
 - **updateFooterYear():** automatically updates footer year dynamically.  
+- **sortProjects():** Sorts all project entries by their `date` field, ordering them from newest to oldest or vice versa based on the currently selected sort option.
 
 ---
 
