@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Creative Developer</title>
+    <meta name="description" content="Portfolio of a creative developer crafting digital experiences that soar above expectations">
+    <link rel="icon" type="image/png" href="./assets/images/logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav class="container">
+            <div class="nav-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <img src="./assets/images/logo.png" alt="Portfolio Logo">
+                    <span>Portfolio</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="nav-desktop">
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                    <button id="theme-toggle" class="theme-btn">
+                        <span class="theme-icon"><i data-lucide="moon"></i></span>
+                    </button>
+                </div>
+
+                <!-- Mobile Navigation -->
+                <div class="nav-mobile">
+                    <button id="mobile-theme-toggle" class="theme-btn">
+                        <span class="theme-icon"><i data-lucide="moon"></i></span>
+                    </button>
+                    <button id="mobile-menu-toggle" class="menu-btn">
+                        <span class="menu-icon"><i data-lucide="menu"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu">
+                <a href="#about" class="mobile-nav-link">About</a>
+                <a href="#projects" class="mobile-nav-link">Projects</a>
+                <a href="#contact" class="mobile-nav-link">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <!-- <div class="hero-bg"></div> -->
+        <div class="container">
+            <div class="hero-content">
+                <p id="greeting" class="greeting">Good Evening! 👋</p>
+                <h1 class="hero-title">
+                    <span class="title-line">I'm a</span>
+                    <span class="title-highlight">Creative Developer</span>
+                </h1>
+                <p class="hero-tagline">
+                    Crafting digital experiences that soar above expectations
+                </p>
+                <!-- <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('projects')">
+                        View My Work
+                    </button>
+                    <button class="btn btn-outline" onclick="scrollToSection('contact')">
+                        Get In Touch
+                    </button>
+                </div> -->
+                <button class="scroll-indicator" onclick="scrollToSection('about')">
+                    <span class="arrow-down">↓</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Me</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="about-content">
+                <!-- Profile Image -->
+                <div class="profile-image">
+                    <div class="profile-bg"></div>
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <span>JD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Text -->
+                <div class="about-text">
+                    <h3>PLACEHOLDER TITLE</h3>
+                    <p>
+                        PLACEHOLDER PARAGRAPH.
+                    </p>
+                    <p>
+                        PLACEHOLDER PARAGRAPH.
+                    </p>
+                    <div class="quote">
+                        <p>"PLACEHOLDER quote."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">PLACEHOLDER ICON</div>
+                    <h4>PLACEHOLDER SKILL</h4>
+                    <p>PLACEHOLDER DESCRIPTION.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">PLACEHOLDER ICON</div>
+                    <h4>PLACEHOLDER SKILL</h4>
+                    <p>PLACEHOLDER DESCRIPTION.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">PLACEHOLDER ICON</div>
+                    <h4>PLACEHOLDER SKILL</h4>
+                    <p>PLACEHOLDER DESCRIPTION.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="section-divider"></div>
+                <p id="projects-description" class="section-description">
+                    PLACEHOLDER DESCRIPTION.
+                </p>
+            </div>
+
+            <div id="projectsFilter">
+                <!-- Filters will be rendered by JS -->
+            </div>
+
+            <div class="projects-grid">
+                <!-- Cards will be rendered by JS -->
+            </div>
+
+            <div class="section-cta">
+                <p>Interested in seeing more of my work?</p>
+                <button id="view-github-profile" class="btn btn-primary">
+                    📁 View GitHub Profile
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="section-divider"></div>
+                <p id="projects-description" class="section-description">
+                    Ready to bring your ideas to life? Let's collaborate and create something amazing together. 
+                    I'm always excited to work on new and challenging projects.
+                </p>
+            </div>
+
+            <div class="contact-content">
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h3>Let's Start a Conversation</h3>
+                    <p>
+                        Whether you have a project in mind, want to discuss opportunities, 
+                        or just want to say hello, I'd love to hear from you. Drop me a message 
+                        and I'll get back to you as soon as possible.
+                    </p>
+
+                    <div class="contact-cards">
+                        <a href="mailto:S202269000@kfupm.edu.sa" class="contact-card">
+                            <div class="contact-icon"><i data-lucide="mail"></i></div>
+                            <div class="contact-details">
+                                <h4>Email</h4>
+                                <p>S202269000@kfupm.edu.sa</p>
+                            </div>
+                        </a>
+                        <a href="tel:+966557006053" class="contact-card">
+                            <div class="contact-icon"><i data-lucide="phone"></i></div>
+                            <div class="contact-details">
+                                <h4>Phone</h4>
+                                <p>+966 55 700 6053</p>
+                            </div>
+                        </a>
+                        <a href="https://maps.google.com" class="contact-card">
+                            <div class="contact-icon"><i data-lucide="map-pin"></i></div>
+                            <div class="contact-details">
+                                <h4>Location</h4>
+                                <p>Dhahran, SA</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" required rows="5" placeholder="Tell me about your project or just say hello..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            <span class="btn-text"><i data-lucide="send"></i> Send Message</span>
+                            <span class="btn-loading">Sending...</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Brand Section -->
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="./assets/images/logo.png" alt="Portfolio Logo">
+                        <span>Portfolio</span>
+                    </div>
+                    <p>
+                        Crafting digital experiences that soar above expectations. 
+                        Let's build something amazing together.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i></a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"><i data-lucide="linkedin"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"><i data-lucide="twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#about" onclick="scrollToSection('about')">About</a></li>
+                        <li><a href="#projects" onclick="scrollToSection('projects')">Projects</a></li>
+                        <li><a href="#contact" onclick="scrollToSection('contact')">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-section">
+                    <h3 id="footer-contact-title">Get In Touch</h3>
+                    <div class="footer-contact">
+                        <p id="footer-location">Dhahran, SA</p>
+                        <p id="footer-email">S202269000@kfupm.edu.sa</p>
+                        <p id="footer-phone">+966 55 700 6053</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Section -->
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <span>&copy; <span id="current-year">2025</span> Made with <i class="footer-heart-icon" data-lucide="heart"></i>.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Icons Library -->
+    <script src="https://unpkg.com/lucide@latest"></script> 
+    <script src="js/script.js"></script>
+</body>
+</html>
